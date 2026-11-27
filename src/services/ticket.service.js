@@ -195,9 +195,65 @@ const getCustomerTicketsService = async (userId) => {
 };
 
 /*
+ * Function: getTicketDetailsService()
+ *
+ * Purpose:
+ * Retrieves the complete details of one support ticket.
+ *
+ * Parameters:
+ * ticketId - Internal MySQL ID of the requested ticket.
+ * userId   - ID of the authenticated customer.
+ *
+ * Security:
+ * A customer can only retrieve tickets belonging to them.
+ *
+ * Returns:
+ * Complete ticket details if found.
+ */
+const getTicketDetailsService = async (ticketId, userId) => {
+
+    // Convert the ticket ID into a number.
+    const parsedTicketId = Number(ticketId);
+
+    // Validate that the ticket ID is a positive safe integer.
+    if (
+        !Number.isSafeInteger(parsedTicketId) ||
+        parsedTicketId <= 0
+    ) {
+        throw new Error('INVALID_TICKET_ID');
+    }
+
+    // Ensure the authenticated customer ID is available.
+    if (!userId) {
+        throw new Error('USER_ID_REQUIRED');
+    }
+
+    /*
+     * Ask the ticket model to retrieve the ticket.
+     *
+     * The model checks both ticket ID and customer ID.
+     * This prevents unauthorized access to another customer's ticket.
+     */
+    const ticket = await ticketModel.getTicketByIdAndUserId(
+        parsedTicketId,
+        userId
+    );
+
+    // Return an error if the ticket doesn't exist
+    // or doesn't belong to the requesting customer.
+    if (!ticket) {
+        throw new Error('TICKET_NOT_FOUND');
+    }
+
+    // Return the complete ticket details.
+    return ticket;
+};
+
+/*
  * Export service functions for use by the controller.
  */
 module.exports = {
     createTicketService,
-    getCustomerTicketsService
+    getCustomerTicketsService,
+    getTicketDetailsService
 };

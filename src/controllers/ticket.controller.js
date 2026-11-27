@@ -125,8 +125,78 @@ const getMyTickets = async (req, res) => {
     }
 };
 
+/*
+ * Controller: getTicketDetails
+ *
+ * API: GET /api/tickets/:ticketId
+ *
+ * Purpose:
+ * Retrieves complete details of a specific ticket
+ * belonging to the logged-in customer.
+ */
+const getTicketDetails = async (req, res) => {
+
+    try {
+
+        // Get the ticket ID from the URL parameter.
+        const { ticketId } = req.params;
+
+        // Get the logged-in customer's ID from the verified JWT.
+        const userId = req.user.id;
+
+        // Call the service to validate ownership and retrieve the ticket.
+        const ticket = await ticketService.getTicketDetailsService(
+            ticketId,
+            userId
+        );
+
+        // Return the ticket details to the frontend.
+        return res.status(200).json({
+            success: true,
+            message: 'Ticket details retrieved successfully',
+            data: ticket
+        });
+
+    } catch (error) {
+
+        // Handle invalid ticket IDs.
+        if (error.message === 'INVALID_TICKET_ID') {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid ticket ID'
+            });
+        }
+
+        // Handle tickets that don't exist or don't belong to this customer.
+        if (error.message === 'TICKET_NOT_FOUND') {
+            return res.status(404).json({
+                success: false,
+                message: 'Ticket not found'
+            });
+        }
+
+        // Handle missing authenticated user information.
+        if (error.message === 'USER_ID_REQUIRED') {
+            return res.status(400).json({
+                success: false,
+                message: 'User information is required'
+            });
+        }
+
+        // Log unexpected errors for backend debugging.
+        console.error('Get ticket details error:', error);
+
+        // Return a generic error without exposing internal details.
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve ticket details'
+        });
+    }
+};
+
 // Export controller functions for use in ticket.routes.js.
 module.exports = {
     createTicket,
-    getMyTickets
+    getMyTickets,
+    getTicketDetails
 };

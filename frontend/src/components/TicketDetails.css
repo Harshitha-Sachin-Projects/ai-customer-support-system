@@ -1,0 +1,134 @@
+
+.ticket-details-container {
+    width: 100%;
+    padding: 24px;
+    color: #1e293b;
+}
+
+.back-button {
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.back-button:hover {
+    text-decoration: underline;
+}
+
+.ticket-details-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.ticket-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ticket-details-header h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.ticket-details-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.ticket-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 24px 0;
+}
+
+.ticket-details-grid label,
+.ticket-resolved-date label {
+    display: block;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ticket-details-grid p,
+.ticket-resolved-date p {
+    margin: 0;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ticket-description,
+.ticket-resolution {
+    padding: 20px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ticket-description h3,
+.ticket-resolution h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.ticket-description p,
+.ticket-resolution p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.ticket-details-message {
+    padding: 32px;
+    color: #475569;
+    text-align: center;
+}
+
+.ticket-details-message.error {
+    color: #dc2626;
+}
+
+.ticket-details-message button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .ticket-details-container {
+        padding: 16px;
+    }
+
+    .ticket-details-card {
+        padding: 18px;
+    }
+
+    .ticket-details-header {
+        flex-direction: column;
+    }
+
+    .ticket-details-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}

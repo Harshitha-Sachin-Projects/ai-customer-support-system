@@ -1,0 +1,151 @@
+
+/* Main ticket form container */
+.ticket-form-section {
+    background-color: #ffffff;
+    color: #1f2937;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Form heading */
+.ticket-form-section h2 {
+    margin-bottom: 8px;
+    color: #111827;
+    font-size: 26px;
+}
+
+/* Form description */
+.ticket-form-section p {
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+/* Individual form fields */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+/* Field labels */
+.form-group label {
+    margin-bottom: 9px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #374151;
+}
+
+/* Input, textarea and dropdown styling */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+
+    /* Force a readable light background */
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    color-scheme: light;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholder text */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* Focus effect when customer clicks a field */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Textarea */
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* Dropdown options */
+.form-group select option {
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+/* Form action buttons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Submit button */
+.form-actions button[type="submit"] {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.form-actions button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+/* Cancel button */
+.form-actions button[type="button"] {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.form-actions button[type="button"]:hover {
+    background-color: #d1d5db;
+}
+
+/* Disabled buttons */
+.form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Error message */
+.form-error {
+    color: #dc2626 !important;
+    margin-bottom: 15px !important;
+}
+
+/* Responsive form layout */
+@media (max-width: 768px) {
+    .ticket-form-section {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}
